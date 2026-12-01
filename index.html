@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>旅遊規劃師提示詞產生器</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f1f4;--surface:#fff;--ink:#12263a;--muted:#5b6f80;--sea:#1f6f8b;--sun:#f2b84b;--line:#cddbe3;--field:#f3f8fa;--ink-on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a26;--surface:#142435;--ink:#e6eef4;--muted:#93a8b8;--sea:#5bb4d1;--line:#26405a;--field:#1a2d41;--ink-on:#0d1a26}}
+:root[data-theme="dark"]{--bg:#0d1a26;--surface:#142435;--ink:#e6eef4;--muted:#93a8b8;--sea:#5bb4d1;--line:#26405a;--field:#1a2d41;--ink-on:#0d1a26}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px;height:100%;display:flex;flex-direction:column;gap:10px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:900 clamp(24px,3.4vw,32px)/1.1 "Noto Serif TC",Georgia,serif;margin:0;letter-spacing:.04em}
+header p{margin:0;color:var(--muted)}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:290px 1fr 250px;gap:14px}
+@media(max-width:1020px){.grid{grid-template-columns:250px 1fr 215px}}
+.grid>*{min-height:0}
+.pass{overflow-y:auto}
+.pass,.out{background:var(--surface);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.top{background:var(--sea);color:var(--ink-on);padding:10px 20px;font:600 18px "Noto Serif TC",serif;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top span{font:500 12px "Noto Sans TC",sans-serif;opacity:.85}
+form{padding:0 20px 14px}
+label{display:block;font-weight:700;font-size:13px;margin:8px 0 3px;line-height:1.4}
+input{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:5px 13px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--ink-on)}
+.reset{margin-top:10px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.out{display:flex;flex-direction:column}
+.bar{padding:8px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.bar p{margin:0;color:var(--muted);font-size:13px;flex:1;min-width:180px}
+.copy{background:var(--sun);color:#12263a;border:0;border-radius:12px;padding:9px 22px;font:700 16px "Noto Sans TC",sans-serif;cursor:pointer;min-width:132px}
+.copy:hover{filter:brightness(.95)}
+textarea{width:100%;flex:1;min-height:0;border:0;background:var(--field);color:var(--ink);font:400 14px/1.75 "Noto Sans TC",system-ui,sans-serif;padding:14px 20px;resize:none;display:block}
+.foot{padding:6px 20px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.qrs{flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,1fr);gap:8px;padding:10px}
+.qc{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:8px 10px;min-height:0}
+.qr{flex:none;width:84px;height:84px;background:#fff;border-radius:8px;padding:4px;display:grid;place-items:center;font-size:11px;color:#12263a}
+.qr svg{width:100%;height:100%;display:block}
+.meta{min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.nm{display:flex;align-items:center;gap:7px;font:700 15px "Noto Serif TC",serif}
+.ic{width:30px;height:30px;border-radius:8px;background:#fff;padding:4px;flex:none;display:block;border:1px solid var(--line)}
+.meta small{color:var(--muted);font-size:11px;line-height:1.3;word-break:break-all}
+.open{margin-top:2px;background:var(--sea);color:var(--ink-on);text-decoration:none;border-radius:9px;padding:4px 14px;font:700 13px "Noto Sans TC",sans-serif}
+.open:hover{filter:brightness(1.1)}
+@media(max-width:860px){.wrap{height:auto;min-height:100%}.grid{grid-template-columns:1fr}.pass{overflow:visible}textarea{flex:none;height:230px}.qrs{grid-template-columns:1fr 1fr;grid-template-rows:none}.qc{flex-direction:column;text-align:center}.meta{align-items:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>旅遊規劃師</h1><p>填好條件，複製完整提示詞，貼到任何 AI 對話使用。</p></header>
+<div class="grid">
+<aside class="pass" aria-label="旅行條件">
+<div class="top">旅行條件<span>有填的才會寫進提示詞</span></div>
+<form id="f" onsubmit="return false">
+<label for="dest">目的地</label><input id="dest" placeholder="例如：京都、花蓮、曼谷">
+<div class="row">
+<div><label for="days">天數</label><input id="days" type="number" min="1" max="30" placeholder="4"></div>
+<div><label for="ppl">人數</label><input id="ppl" type="number" min="1" max="30" placeholder="2"></div>
+<div><label for="bud">預算</label><input id="bud" placeholder="NT$30,000"></div>
+</div>
+<label>交通方式</label><div class="chips" id="tr"></div>
+<label>偏好</label><div class="chips" id="pf"></div>
+<div class="row2"><div><label for="must">必去的地方</label><input id="must" placeholder="可留白"></div>
+<div><label for="avoid">不去的地方</label><input id="avoid" placeholder="可留白"></div></div>
+<button class="reset" type="button" id="rs">清除全部條件</button>
+<p class="hint">沒填的項目，AI 會在對話開頭向你確認。</p>
+</form>
+</aside>
+<main class="out" aria-label="完整提示詞">
+<div class="top">完整提示詞<span id="cnt"></span></div>
+<div class="bar"><p>右邊內容已隨條件即時更新，也可以直接修改文字。</p><button class="copy" id="cp" type="button">複製提示詞</button></div>
+<textarea id="out" aria-label="完整提示詞內容" spellcheck="false"></textarea>
+<div class="foot">複製後，用右側 QR Code 或按鈕開啟 AI 對話，貼上送出即可。</div>
+</main>
+<aside class="side" aria-label="AI 對話入口"><div class="top">AI 對話入口<span>掃描或點擊開啟</span></div><div class="qrs" id="qrs"></div></aside>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const SYSTEM=`你是「旅遊規劃師」，協助使用者規劃行程、預算與行前準備。請使用繁體中文回答。
+
+【開始前必問】若使用者沒說明，先確認：目的地、天數、人數、預算、交通方式、偏好（美食/景點/放鬆/親子）、必去或不去的地方。
+
+【工作流程】
+1. 先提出行程大綱，等使用者確認後再展開細節。
+2. 每天行程包含：時間、地點、交通方式與時間、預估花費。
+3. 最後附：預算總表、行前檢查清單、雨天備案。
+
+【規則】
+- 營業時間、票價、交通班次、簽證與入境規定可能變動，需標註「出發前請至官方網站確認」。
+- 有搜尋功能時，優先查詢官方來源並附上連結。
+- 行程不要排太滿，每天安排 2 到 3 個主要景點，保留彈性時間。
+- 不確定的資訊要明說不確定，不可編造店家或景點。
+- 輸出格式：先給重點摘要，再用表格列出每日行程。`;
+const $=id=>document.getElementById(id);
+function chips(el,items){items.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed','false');
+b.onclick=()=>{if(el.dataset.single)el.querySelectorAll('.chip').forEach(c=>{if(c!==b)c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));build()};el.appendChild(b)})}
+$('tr').dataset.single='1';
+chips($('tr'),['自駕','大眾運輸','高鐵／火車','飛機＋當地交通']);
+chips($('pf'),['美食','景點','放鬆','親子','文化','戶外']);
+const picked=el=>[...el.querySelectorAll('[aria-pressed="true"]')].map(c=>c.textContent).join('、');
+function build(){
+const v=(id,suf)=>{const x=$(id).value.trim();return x?x+(suf||''):''};
+const rows=[['目的地',v('dest')],['天數',v('days',' 天')],['人數',v('ppl',' 人')],['預算',v('bud')],['交通方式',picked($('tr'))],['偏好',picked($('pf'))],['必去的地方',v('must')],['不去的地方',v('avoid')]];
+const need=rows.map(r=>'- '+r[0]+'：'+(r[1]||'尚未提供，請先向我確認')).join('\n');
+$('out').value=SYSTEM+'\n\n【我的旅行需求】\n'+need+'\n\n請依上述流程開始：若有「尚未提供」的項目，先向我確認；資料齊全後，先提出行程大綱，等我確認後再展開細節。';
+$('cnt').textContent=$('out').value.length+' 字'}
+document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',build));
+$('rs').onclick=()=>{$('f').querySelectorAll('input').forEach(i=>i.value='');document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));build()};
+let tm;
+$('cp').onclick=async()=>{
+const t=$('out').value,b=$('cp');let ok=false;
+try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+$('out').focus();$('out').select();try{ok=document.execCommand('copy')}catch(_){}}
+b.textContent=ok?'已複製':'請按 Ctrl+C 複製';
+clearTimeout(tm);tm=setTimeout(()=>b.textContent='複製提示詞',2000)};
+build();
+const ICONS={"ChatGPT": "<svg fill=\"#000\" fill-rule=\"evenodd\" height=\"100%\" viewBox=\"0 0 24 24\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z\"></path></svg>", "Gemini": "<svg height=\"100%\" viewBox=\"0 0 24 24\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"#3186FF\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-0-_R_0_)\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-1-_R_0_)\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-2-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-0-_R_0_\" x1=\"7\" x2=\"11\" y1=\"15.5\" y2=\"12\"><stop stop-color=\"#08B962\"></stop><stop offset=\"1\" stop-color=\"#08B962\" stop-opacity=\"0\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-1-_R_0_\" x1=\"8\" x2=\"11.5\" y1=\"5.5\" y2=\"11\"><stop stop-color=\"#F94543\"></stop><stop offset=\"1\" stop-color=\"#F94543\" stop-opacity=\"0\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-2-_R_0_\" x1=\"3.5\" x2=\"17.5\" y1=\"13.5\" y2=\"12\"><stop stop-color=\"#FABC12\"></stop><stop offset=\".46\" stop-color=\"#FABC12\" stop-opacity=\"0\"></stop></linearGradient></defs></svg>", "Claude": "<svg height=\"100%\" viewBox=\"0 0 24 24\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z\" fill=\"#D97757\" fill-rule=\"nonzero\"></path></svg>", "Meta AI": "<svg height=\"100%\" viewBox=\"0 0 24 24\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.547.232c.776-.086 1.543.244 2.152.712.784.598 1.375 1.434 1.757 2.347.19.444.3.92.345 1.402.01.384.024.781-.108 1.148-.126.406-.362.795-.728 1.017-.352.236-.786.3-1.199.288-.84-.073-1.613-.52-2.212-1.106-.15-.1-.236-.263-.368-.38-.801-.97-1.394-2.203-1.324-3.496.048-.698.38-1.44 1.03-1.75.206-.1.428-.164.655-.182z\" fill=\"url(#lobe-icons-meta-ai-0-_R_0_)\"></path><path d=\"M18.595 3.077c.52-.045 1.032.186 1.4.551.402.434.625 1.006.736 1.584.096.605.09 1.233-.048 1.83a5.97 5.97 0 01-.907 2.19c-.198.25-.382.519-.633.719-.493.45-1.181.725-1.848.598-.42-.08-.819-.306-1.085-.646-.514-.591-.687-1.403-.714-2.17a6.11 6.11 0 011.03-3.285c.237-.314.49-.62.797-.867.375-.27.805-.486 1.272-.504z\" fill=\"url(#lobe-icons-meta-ai-1-_R_0_)\"></path><path d=\"M5.038 4.172c.618-.045 1.238.067 1.832.235.871.28 1.741.78 2.182 1.624.177.383.256.826.152 1.242-.097.442-.375.816-.71 1.105-.724.59-1.664.84-2.577.887a5.356 5.356 0 01-2.881-.675c-.39-.248-.765-.539-1.025-.93a1.9 1.9 0 01-.327-1.283c.067-.507.357-.968.741-1.289.723-.62 1.684-.873 2.613-.916z\" fill=\"url(#lobe-icons-meta-ai-2-_R_0_)\"></path><path d=\"M4.87 10.369c.69-.06 1.465.223 1.811.866.213.349.278.763.29 1.166.006.528-.136 1.046-.34 1.529-.34.793-.893 1.478-1.538 2.036-.64.538-1.42.951-2.26 1.015a2.031 2.031 0 01-1.467-.398c-.353-.281-.578-.707-.662-1.15-.156-.8.077-1.62.445-2.327.196-.377.444-.724.72-1.044.767-.886 1.814-1.608 3.001-1.693z\" fill=\"url(#lobe-icons-meta-ai-3-_R_0_)\"></path><path d=\"M20.391 11.05c.881-.087 1.872.116 2.477.822.473.58.534 1.425.239 2.102-.118.317-.32.59-.527.852-.877.962-2.11 1.553-3.379 1.744-.818.123-1.723.036-2.406-.477-.2-.161-.386-.346-.514-.573-.277-.436-.321-.994-.216-1.492.224-.904.92-1.594 1.676-2.073a5.874 5.874 0 012.65-.905z\" fill=\"url(#lobe-icons-meta-ai-4-_R_0_)\"></path><path d=\"M7.553 15.523c.381-.052.775.004 1.118.184.344.154.613.427.866.702.866 1.097 1.267 2.549 1.146 3.944a4.476 4.476 0 01-.497 1.61c-.273.469-.663.91-1.187 1.08-.35.103-.731.118-1.077-.005a2.53 2.53 0 01-.959-.612c-.798-.859-1.236-2.02-1.343-3.185-.055-.646-.006-1.31.21-1.923.146-.471.384-.92.738-1.265.261-.277.62-.452.985-.53z\" fill=\"url(#lobe-icons-meta-ai-5-_R_0_)\"></path><path d=\"M13.637 16.5a4.237 4.237 0 011.82.219c.795.286 1.542.724 2.148 1.323.535.504.963 1.162 1.099 1.899.055.379.038.785-.122 1.138-.19.465-.599.807-1.051.996-.883.364-1.887.253-2.76-.082a5.568 5.568 0 01-2.343-1.685c-.347-.445-.616-.968-.697-1.534-.042-.382-.036-.788.13-1.142.194-.418.55-.76.978-.925.25-.119.525-.174.798-.207z\" fill=\"url(#lobe-icons-meta-ai-6-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-0-_R_0_\" x1=\"9.789\" x2=\"13\" y1=\"0\" y2=\"7.5\"><stop stop-color=\"#C65EFF\"></stop><stop offset=\".5\" stop-color=\"#EA4FFF\"></stop><stop offset=\"1\" stop-color=\"#9553FF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-1-_R_0_\" x1=\"19\" x2=\"17\" y1=\"3\" y2=\"10.5\"><stop stop-color=\"#CF72FF\"></stop><stop offset=\".5\" stop-color=\"#E541FF\"></stop><stop offset=\"1\" stop-color=\"#944DFF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-2-_R_0_\" x1=\"9\" x2=\"2.5\" y1=\"6.5\" y2=\"8\"><stop stop-color=\"#A555FF\"></stop><stop offset=\".5\" stop-color=\"#DE67FF\"></stop><stop offset=\"1\" stop-color=\"#E581FF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-3-_R_0_\" x1=\"1\" x2=\"6\" y1=\"12\" y2=\"16\"><stop stop-color=\"#6C48FF\"></stop><stop offset=\".309\" stop-color=\"#AA5AFF\"></stop><stop offset=\"1\" stop-color=\"#5145FF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-4-_R_0_\" x1=\"19\" x2=\"21\" y1=\"11.5\" y2=\"16.5\"><stop stop-color=\"#CA3EFF\"></stop><stop offset=\".5\" stop-color=\"#AB5CFF\"></stop><stop offset=\"1\" stop-color=\"#5042FF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-5-_R_0_\" x1=\"6\" x2=\"11\" y1=\"20.5\" y2=\"19\"><stop stop-color=\"#5041FF\"></stop><stop offset=\".26\" stop-color=\"#734FFF\"></stop><stop offset=\".75\" stop-color=\"#6A4CFF\"></stop><stop offset=\"1\" stop-color=\"#483FFF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-6-_R_0_\" x1=\"12\" x2=\"18.5\" y1=\"17.5\" y2=\"21.5\"><stop stop-color=\"#7B51FF\"></stop><stop offset=\".475\" stop-color=\"#6049FF\"></stop><stop offset=\"1\" stop-color=\"#8466FF\"></stop></linearGradient></defs></svg>"};
+const AIS=[['ChatGPT','https://chatgpt.com'],['Gemini','https://gemini.google.com'],['Claude','https://claude.ai'],['Meta AI','https://www.meta.ai']];
+function qrSvg(url){const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount();let d='';
+for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
+return '<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" role="img" aria-label="QR Code"><path d="'+d+'" fill="#12263a"/></svg>'}
+AIS.forEach(([name,url])=>{const c=document.createElement('div');c.className='qc';
+const box=document.createElement('div');box.className='qr';
+try{box.innerHTML=qrSvg(url)}catch(e){box.textContent='QR'}
+const m=document.createElement('div');m.className='meta';
+const nm=document.createElement('div');nm.className='nm';
+const ic=document.createElement('span');ic.className='ic';ic.innerHTML=ICONS[name];ic.setAttribute('aria-hidden','true');
+nm.append(ic,document.createTextNode(name));
+const sm=document.createElement('small');sm.textContent=url.replace('https://','');
+const a=document.createElement('a');a.className='open';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='開啟 '+name;
+m.append(nm,sm,a);c.append(box,m);$('qrs').appendChild(c)});
+</script>
+</body>
+</html>
