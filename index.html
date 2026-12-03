@@ -36,8 +36,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Noto Sans
 .fcard{height:100%;padding:22px 28px 20px;justify-content:center;gap:20px}
 .ft{display:flex;align-items:center;gap:10px;font:700 18px "Noto Serif TC",serif}
 .ft span{font:400 13px "Noto Sans TC",sans-serif;color:var(--muted)}
-.r1{display:grid;grid-template-columns:1.6fr .7fr .8fr 1.1fr 1fr;gap:14px}
-.r2{display:grid;grid-template-columns:1.5fr 1.5fr 1fr 1fr;gap:14px}
+
+
 label{display:block;font-weight:700;font-size:13px;margin:0 0 5px;color:var(--muted);letter-spacing:.03em}
 input{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 14px;transition:border-color .15s}
 input:hover{border-color:var(--sea)}
@@ -66,8 +66,8 @@ textarea{width:100%;flex:1;min-height:0;border:0;background:var(--field);color:v
 .qr svg{width:100%;height:100%;display:block}
 .open{background:var(--sea);color:var(--ink-on);text-decoration:none;border-radius:9px;padding:3px 16px;font:700 12.5px "Noto Sans TC",sans-serif}
 .open:hover{filter:brightness(1.12)}
-@media(max-width:1000px){.r1{grid-template-columns:1fr 1fr 1fr}.r2{grid-template-columns:1fr 1fr}.low{grid-template-columns:1fr 330px}}
-@media(max-width:760px){.scene{display:none}.tab{padding-right:12px;font-size:13px}.brand small{display:none}.r1,.r2{grid-template-columns:1fr 1fr}.low{height:auto;grid-template-columns:1fr}textarea{flex:none;height:240px}.qrs{grid-template-rows:none}.qr{flex:none;width:96px;height:96px;max-height:none}.fcard{height:auto}}
+@media(max-width:1000px){.low{grid-template-columns:1fr 330px}}
+@media(max-width:760px){.scene{display:none}.tab{padding-right:12px;font-size:13px}.brand small{display:none}.low{height:auto;grid-template-columns:1fr}textarea{flex:none;height:240px}.qrs{grid-template-rows:none}.qr{flex:none;width:96px;height:96px;max-height:none}.fcard{height:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .hero{height:104px;border-radius:22px}
 .hero-in{padding:12px 26px 14px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
@@ -78,15 +78,147 @@ textarea{width:100%;flex:1;min-height:0;border:0;background:var(--field);color:v
 .steps li+li::before{content:"";width:22px;height:1px;background:rgba(255,255,255,.4);margin-right:3px}
 .steps b{width:22px;height:22px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center;font-size:12px}
 .search{flex:none;position:relative;z-index:2;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px 18px 14px}
-.r1,.r2{gap:10px}.r2{margin-top:6px;grid-template-columns:1.5fr 1.5fr 1fr 1fr}
+
 label{font-size:12px;margin:0 0 3px}
 input{padding:7px 12px;border-radius:10px}
 .chip{padding:3px 11px;font-size:12.5px}
 .reset{flex:none;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;font:inherit;font-size:12px;padding:3px 12px;cursor:pointer}
 .low{height:auto;flex:1 0 420px;min-height:420px}
 .ch .copy{margin-left:auto}.ch .copy{padding:8px 20px;font-size:14px}
-@media(max-width:1000px){.steps{display:none}.r2{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.steps{display:none}}
 @media(max-width:760px){.hero{height:auto}.hero-in{gap:10px}.hero h2{margin:0}.low{flex:none;grid-template-columns:1fr;min-height:0}.qrs{grid-template-rows:none}.qr{flex:none;width:96px;height:96px;max-height:none}}
+.r1{display:grid;grid-template-columns:1fr 1.2fr 1fr 1fr;gap:10px}
+.r2{display:grid;grid-template-columns:.8fr .8fr 1fr 1.15fr 2.2fr;gap:10px;margin-top:8px}
+.r3{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-top:8px}
+.num{position:relative;display:flex;flex:1;min-width:0}
+.num input{padding-left:36px;padding-right:36px;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.num button{position:absolute;top:3px;bottom:3px;width:28px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--sea);font:700 17px/1 system-ui,sans-serif;cursor:pointer;transition:all .15s}
+.num .mi{left:3px}.num .pl{right:3px}
+.num button:hover{background:var(--sea);border-color:var(--sea);color:var(--ink-on)}
+.bud{display:flex;gap:6px}
+select{font:inherit;font-size:13px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:7px 4px;cursor:pointer}
+input[type=date]{min-height:38px}
+@media (prefers-color-scheme:dark){input,select{color-scheme:dark}}
+@media(max-width:1000px){.r1,.r2,.r3{grid-template-columns:1fr 1fr}.r2>:last-child,.r3>:first-child{grid-column:1/-1}}
+.r1>*,.r2>*,.r3>*,.r4>*{min-width:0}
+input[type=date]{display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left}
+.search{overflow:visible}
+.r3{grid-template-columns:1fr 1.5fr}
+.r4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.dual{display:flex;gap:6px}
+.dual>input{flex:1;min-width:0}
+.ms{position:relative;flex:none}
+.ms>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;min-height:38px;color:var(--ink)}
+.ms>summary::-webkit-details-marker{display:none}
+.ms>summary::after{content:"▾";color:var(--muted)}
+.ms[open]>summary,.ms>summary:hover{border-color:var(--sea)}
+.ms.has>summary{color:var(--sea);font-weight:700}
+.ms-p{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:300px;max-width:calc(100vw - 48px);max-height:250px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ms-p label{display:flex;align-items:center;gap:8px;margin:0;padding:7px 8px;border-radius:8px;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;letter-spacing:0}
+.ms-p label:hover{background:var(--field)}
+.ms-p input{width:16px;height:16px;padding:0;border:0;background:none;accent-color:var(--sea);-webkit-appearance:auto;appearance:auto;flex:none}
+@media(max-width:1000px){.r3,.r4{grid-template-columns:1fr 1fr}.r3>:first-child{grid-column:auto}}
+@media(max-width:760px){.r3,.r4{grid-template-columns:1fr}}
+.stars{display:flex;align-items:center;gap:8px;margin-top:6px}
+.stars>span{font-size:12px;font-weight:700;color:var(--muted)}
+.r2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.trow{margin-top:8px}
+.trow>label{display:block}
+.chips.nw{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips.nw .chip{white-space:nowrap;flex:none}
+.search{padding:12px 16px 14px}
+@media(max-width:1000px){.r2>:last-child{grid-column:auto}}
+.num input{padding-left:14px!important;padding-right:36px!important;text-align:left!important}
+.num .arr{position:absolute;right:4px;top:4px;bottom:4px;width:28px;display:flex;flex-direction:column;gap:3px}
+.num .up,.num .dn{position:static!important;flex:1;width:100%;height:auto;padding:0;font-size:10px;line-height:1;border-radius:7px}
+.search .r1{gap:12px}
+.num{align-items:stretch}
+.num input{height:34px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;line-height:32px}
+.num .arr{top:2px;bottom:2px;width:24px;gap:2px}
+.num .up,.num .dn{border-radius:6px;font-size:9px}
+.bud{align-items:stretch}
+.bud select{height:34px;padding:0 6px}
+.search .r2{gap:12px}
+.search .num{width:50%;max-width:150px}
+.search .num input{height:24px!important;font-size:13px!important;padding-left:10px!important;padding-right:30px!important}
+.search .num .arr{top:1px;bottom:1px;width:20px;gap:1px}
+.search .num .up,.search .num .dn{font-size:7px}
+.search .bud .num{width:auto;flex:1;max-width:none}
+.fg .dual{width:auto;max-width:50%}
+.fg .dual>input{height:24px;font-size:13px;padding:2px 10px;max-width:260px;flex:none;width:260px}
+.fg .ms>summary{min-height:24px;padding:2px 8px;font-size:12px}
+.fg .dual{gap:4px}
+.search .num input{height:28px!important;font-size:14px!important;padding:0 10px!important;line-height:26px!important}
+.search .num .arr{top:1px;bottom:1px;width:28px;gap:2px}
+.search .num .up,.search .num .dn{font-size:10px}
+.fg .dual>input{height:28px!important;font-size:14px!important;padding:0 12px!important}
+.fg .ms>summary{min-height:28px;padding:4px 10px;font-size:13px}
+.search .g4+.g4{grid-template-columns:repeat(4,max-content);justify-content:start;gap:10px 18px}
+.search .g4+.g4>div{min-width:0}
+.search .g4+.g4 .num{width:124px;max-width:none;flex:none}
+.search .g4+.g4 .bud .num{width:124px;flex:none}
+.search .g4+.g4 .bud{gap:6px}
+.search .g4+.g4 .bud select{height:28px;padding:0 6px;font-size:14px}
+.row3{column-gap:20px}
+.fg .dual{gap:6px}
+@media(max-width:1000px){.search .g4+.g4{grid-template-columns:repeat(2,max-content)}}
+.search .r2g{grid-template-columns:repeat(5,max-content);gap:10px 18px;justify-content:start}
+.search .r2g .num{width:124px;flex:none}
+.search .r2g .bud{align-items:center;gap:6px}
+.search .r2g .bud .num{width:124px}
+.search .r2g .bud select{height:28px;padding:0 6px;font-size:14px}
+.search .tw{align-self:start}
+.search .tw .chips{flex-wrap:nowrap;white-space:nowrap}
+.search .r1g{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.search .r2g{grid-template-columns:repeat(2,max-content)}}
+.search{padding:12px 16px 6px!important}
+.rw{display:flex!important;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;margin:0 0 8px!important}
+.rw>*{min-width:0}
+.f1{flex:1 1 130px}.f2{flex:1.4 1 170px}.f3{flex:1 1 150px}
+.f4{flex:0 0 100px}.f5{flex:0 0 118px}.f6{flex:0 0 205px}
+.fa{flex:0 0 auto}.fa .chips{flex-wrap:nowrap!important}.fa .chip{flex:none;white-space:nowrap}
+.fm{flex:1 1 230px}
+.f4 .num input,.f5 .num input{padding-right:34px!important}
+@media(max-width:760px){.fa{flex:1 1 100%}.fa .chips{flex-wrap:wrap!important}.f4,.f5{flex:1 1 40%}.f6{flex:1 1 100%}.fm{flex:1 1 100%}}
+.search{padding:16px 20px 6px!important}
+.ra,.rb,.rc,.rd{margin:0 0 14px!important}
+.ra{display:grid!important;grid-template-columns:1fr 1.2fr 1fr 1fr;gap:12px 16px}
+.rb{display:flex!important;flex-wrap:wrap;gap:12px 16px;align-items:flex-start}
+.rc{display:flex!important;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
+.rc>div{flex:0 1 auto}
+.rd{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 16px}
+.ra>*,.rd>*,.rb>*,.rc>*{min-width:0}
+.n1{flex:0 0 132px}.n2{flex:0 0 156px}.n3{flex:0 0 250px}.ca{flex:1 1 auto}
+.search label{font-size:14px!important;font-weight:700;margin:0 0 6px!important;opacity:.85}
+.search input,.search select{font-size:15.5px!important;min-height:44px!important;padding-top:8px!important;padding-bottom:8px!important}
+.search input[type=date]{height:44px!important;font-size:15.5px!important;padding:6px 14px!important}
+.search .chips{gap:8px!important;flex-wrap:wrap!important}
+.ca .chips{flex-wrap:nowrap!important}
+.search .chip{font-size:14.5px!important;padding:8px 16px!important;white-space:nowrap}
+.search .ms>summary{font-size:14.5px!important;min-height:44px!important;padding:8px 14px!important;min-width:140px}
+.search .num input{padding-left:14px!important;padding-right:38px!important;text-align:left!important}
+.search .num .arr{width:30px}
+@media(max-width:900px){.ra{grid-template-columns:1fr 1fr}.ca .chips{flex-wrap:wrap!important}.ca{flex:1 1 100%}}
+@media(max-width:640px){.rd{grid-template-columns:1fr}.n1{flex:1 1 40%}.n2{flex:1 1 45%}.n3{flex:1 1 100%}.rc{gap:12px}.rc>div{flex:1 1 100%}}
+.rb{margin-bottom:24px!important;column-gap:16px}
+.ra,.rc{margin-bottom:18px!important}
+.n1{flex:0 0 150px!important}.n2{flex:0 0 174px!important}.n3{flex:0 0 292px!important;margin-left:20px}
+.ca{flex:1 1 370px!important;min-width:0}
+.search .rb .num,.search .rb .bud{width:100%!important;max-width:none!important}
+.search .rb .num input{width:100%!important}
+.bud{display:flex;gap:8px}
+.bud .num{flex:1;min-width:0}
+.rc{display:grid!important;grid-template-columns:1fr 1.25fr;gap:12px 36px}
+.rc>div{flex:none}
+.ca .chips,.rc .chips{display:flex;flex-wrap:nowrap!important;gap:8px!important;width:100%}
+.ca .chip,.rc .chip{flex:1 1 auto;text-align:center;padding-left:12px!important;padding-right:12px!important}
+@media(max-width:1000px){.rc{grid-template-columns:1fr}.rc .chips{flex-wrap:wrap!important}.rc .chip{flex:0 1 auto}.n3{margin-left:0}}
+@media(max-width:640px){.ca .chips{flex-wrap:wrap!important}.ca .chip{flex:0 1 auto}}
+.rb{column-gap:12px!important}
+.n1{flex:0 0 128px!important}.n2{flex:0 0 150px!important}.n3{flex:0 0 250px!important;margin-left:12px}
+.ca{flex:1 1 330px!important}
+.ca .chip{padding-left:10px!important;padding-right:10px!important}
 </style>
 </head>
 <body>
@@ -98,19 +230,27 @@ input{padding:7px 12px;border-radius:10px}
 <ol class="steps"><li><b>1</b>填寫條件</li><li><b>2</b>複製提示詞</li><li><b>3</b>開啟 AI 對話</li></ol>
 </div><div class="hrow"><h2>說出你的旅行想法，AI 幫你排好每一天</h2><button class="reset" type="button" id="rs">清除全部條件</button></div></div>
 </header>
-<form class="search" id="f" onsubmit="return false" aria-label="旅行條件">
-<div class="r1">
-<div><label for="dest">目的地</label><input id="dest" placeholder="例如：京都、花蓮、曼谷"></div>
-<div><label for="days">天數</label><input id="days" type="number" min="1" max="30" placeholder="4"></div>
-<div><label for="adl">大人</label><input id="adl" type="number" min="0" max="30" placeholder="2"></div>
-<div><label for="kid">12 歲以下孩童</label><input id="kid" type="number" min="0" max="30" placeholder="0"></div>
-<div><label for="bud">預算</label><input id="bud" placeholder="NT$30,000"></div>
+<form class="card search" id="f" onsubmit="return false" aria-label="旅行條件">
+<div class="ra">
+<div><label for="org">出發地</label><input id="org" placeholder="例如：台北"></div>
+<div><label for="dest">目的地</label><input id="dest" placeholder="例如：京都、花蓮"></div>
+<div><label for="dep">出發日期</label><input id="dep" type="date"></div>
+<div><label for="ret">回程日期</label><input id="ret" type="date"></div>
 </div>
-<div class="r2">
-<div><label>交通方式</label><div class="chips" id="tr"></div></div>
+<div class="rb">
+<div class="n1" id="dayw"><label for="days">天數</label><div class="num"><input id="days" type="number" min="1" max="60" placeholder="4"></div></div>
+<div class="n1"><label for="adl">大人</label><div class="num"><input id="adl" type="number" min="0" max="30" placeholder="2"></div></div>
+<div class="n2"><label for="kid">12 歲以下孩童</label><div class="num"><input id="kid" type="number" min="0" max="30" placeholder="0"></div></div>
+<div class="n3"><label for="bud">預算</label><div class="bud"><select id="cur" aria-label="幣別"><option value="新台幣">NT$</option><option value="日圓">JPY</option><option value="美元">USD</option><option value="歐元">EUR</option><option value="人民幣">CNY</option></select><div class="num"><input id="bud" type="number" min="0" step="1000" data-step="1000" placeholder="30000"></div></div></div>
+<div class="ca"><label>交通方式</label><div class="chips" id="tr"></div></div>
+</div>
+<div class="rc">
 <div><label>偏好</label><div class="chips" id="pf"></div></div>
-<div><label for="must">必去的地方</label><input id="must" placeholder="可留白"></div>
-<div><label for="avoid">不去的地方</label><input id="avoid" placeholder="可留白"></div>
+<div><label>住宿</label><div class="chips" id="st"></div></div>
+</div>
+<div class="rd">
+<div><label>必去的地方</label><div class="dual"><details class="ms" id="mustT"><summary><span>選擇類型</span></summary><div class="ms-p"></div></details><input id="must" placeholder="指定地點，可留白" aria-label="必去的指定地點"></div></div>
+<div><label>不去的地方</label><div class="dual"><details class="ms" id="avoidT"><summary><span>選擇類型</span></summary><div class="ms-p"></div></details><input id="avoid" placeholder="指定地點，可留白" aria-label="不去的指定地點"></div></div>
 </div>
 </form>
 <div class="low">
@@ -149,15 +289,19 @@ chips($('tr'),['自駕','大眾運輸','高鐵／火車','飛機']);
 chips($('pf'),['美食','景點','放鬆','親子','文化','戶外']);
 const picked=el=>[...el.querySelectorAll('[aria-pressed="true"]')].map(c=>c.textContent).join('、');
 function build(){
+$('dayw').hidden=!!($('dep').value&&$('ret').value);
 const v=(id,suf)=>{const x=$(id).value.trim();return x?x+(suf||''):''};
 const a=v('adl',' 人'),k=v('kid',' 人');
 const ppl=(a||k)?[a&&'大人 '+a,k&&'12 歲以下孩童 '+k].filter(Boolean).join('、'):'';
-const rows=[['目的地',v('dest')],['天數',v('days',' 天')],['人數',ppl],['預算',v('bud')],['交通方式',picked($('tr'))],['偏好',picked($('pf'))],['必去的地方',v('must')],['不去的地方',v('avoid')]];
-const need=rows.map(r=>'- '+r[0]+'：'+(r[1]||'尚未提供，請先向我確認')).join('\n');
+const bv=$('bud').value;const bud=bv!==''?Number(bv).toLocaleString('en-US')+' '+$('cur').value:'';
+const stl=picked($('st'));
+const pl=(t,x)=>[msPick(t)&&'類型：'+msPick(t),v(x)&&'指定地點：'+v(x)].filter(Boolean).join('；');
+const rows=[['出發地',v('org'),1],['目的地',v('dest'),1],['出發日期',v('dep'),0],['回程日期',v('ret'),0],['天數',v('days',' 天'),1],['人數',ppl,1],['預算',bud,1],['交通方式',picked($('tr')),1],['偏好',picked($('pf')),1],['住宿',stl,1],['必去的地方',pl('mustT','must'),1],['不去的地方',pl('avoidT','avoid'),1]];
+const need=rows.filter(x=>!(x[0]==='天數'&&$('dep').value&&$('ret').value)).map(r=>'- '+r[0]+'：'+(r[1]||(r[2]?'尚未提供，請先向我確認':'未指定'))).join('\n');
 $('out').value=SYSTEM+'\n\n【我的旅行需求】\n'+need+'\n\n請依上述流程開始：若有「尚未提供」的項目，先向我確認；資料齊全後，先提出行程大綱，等我確認後再展開細節。';
 $('cnt').textContent=$('out').value.length+' 字'}
 document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',build));
-$('rs').onclick=()=>{$('f').querySelectorAll('input').forEach(i=>i.value='');document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));build()};
+$('rs').onclick=()=>{$('f').querySelectorAll('input').forEach(i=>{if(i.type==='checkbox')i.checked=false;else i.value=''});document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));build()};
 let tm;
 $('cp').onclick=async()=>{
 const t=$('out').value,b=$('cp');let ok=false;
@@ -180,6 +324,30 @@ try{box.innerHTML=qrSvg(url)}catch(e){box.textContent='QR'}
 const a=document.createElement('a');a.className='open';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='開啟';
 c.append(nm,box,a);$('qrs').appendChild(c)});
 
+
+document.querySelectorAll('.num').forEach(w=>{const i=w.querySelector('input'),st=+i.dataset.step||1;
+const mk=(c,t,l,d)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.setAttribute('aria-label',l);b.onclick=()=>{const mn=i.min!==''?+i.min:-Infinity,mx=i.max!==''?+i.max:Infinity;let n=(parseFloat(i.value)||0)+d*st;n=Math.max(mn,Math.min(mx,n));i.value=n;i.dispatchEvent(new Event('input',{bubbles:true}))};return b};
+const arr=document.createElement('div');arr.className='arr';arr.append(mk('up','▲','增加',1),mk('dn','▼','減少',-1));w.append(arr)});
+const dep=$('dep'),ret=$('ret'),dys=$('days');
+const toD=x=>new Date(x+'T00:00:00'),pad=n=>String(n).padStart(2,'0');
+dep.addEventListener('input',()=>{ret.min=dep.value||'';if(dep.value&&ret.value&&ret.value<dep.value)ret.value='';sync()});
+ret.addEventListener('input',()=>sync());
+function sync(){if(dep.value&&ret.value)dys.value=Math.round((toD(ret.value)-toD(dep.value))/864e5)+1;build()}
+dys.addEventListener('input',()=>{if(dep.value&&+dys.value>0){const d=toD(dep.value);d.setDate(d.getDate()+(+dys.value-1));ret.value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}build()});
+$('cur').addEventListener('change',build);
+$('rs').addEventListener('click',()=>{ret.min=''});
+
+chips($('st'),['民宿','星級酒店','商務旅館','青年旅館','度假村','溫泉旅館','露營']);
+const TYPES=['熱門景點','購物景點','自然風景','文化古蹟','博物館／展覽','主題樂園','夜市／市集','溫泉／泡湯','寺廟／神社','海灘／離島','登山／健行','夜景'];
+function msPick(id){return [...$(id).querySelectorAll('input:checked')].map(c=>c.value).join('、')}
+document.querySelectorAll('.ms').forEach(d=>{const p=d.querySelector('.ms-p'),sp=d.querySelector('span');
+const upd=()=>{const n=p.querySelectorAll('input:checked').length;sp.textContent=n?'已選 '+n+' 項':'選擇類型';d.classList.toggle('has',n>0)};
+TYPES.forEach(t=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=t;c.onchange=()=>{upd();build()};l.append(c,document.createTextNode(t));p.appendChild(l)});
+d._upd=upd;d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.ms[open]').forEach(o=>{if(o!==d)o.open=false})})});
+document.addEventListener('click',e=>document.querySelectorAll('.ms[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));
+$('rs').addEventListener('click',()=>document.querySelectorAll('.ms').forEach(d=>d._upd()));
+
+build();
 </script>
 </body>
 </html>
